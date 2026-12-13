@@ -16,7 +16,17 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Build JNI library
-        run: cargo build --manifest-path native/Cargo.toml --release --target x86_64-pc-windows-msvc
+        shell: pwsh
+        run: |
+          $buildOutput = & cargo build --manifest-path native/Cargo.toml --release --target x86_64-pc-windows-msvc 2>&1
+          $buildExitCode = $LASTEXITCODE
+          $buildOutput | ForEach-Object { Write-Host $_ }
+          if ($buildExitCode -ne 0) {
+            $buildOutput | Where-Object { "$_" -match 'error(\[|:)|failed|cannot|mismatched' } | ForEach-Object {
+              Write-Output "::error::$($_)"
+            }
+            exit $buildExitCode
+          }
 
       - name: Stage native library
         shell: pwsh
@@ -44,7 +54,7 @@ jobs:
           targets: aarch64-linux-android
 
       - name: Set up Android SDK and NDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Android NDK
         run: |
