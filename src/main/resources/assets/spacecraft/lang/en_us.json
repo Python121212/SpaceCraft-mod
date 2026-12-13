@@ -1,0 +1,9 @@
+{
+  "block.spacecraft.physics_assembler": "Physics Assembler",
+  "entity.spacecraft.physics_block": "Physics Block",
+  "message.spacecraft.native_unavailable": "Physics Assembler requires a supported Rapier native library (Windows x64 or Android arm64).",
+  "message.spacecraft.no_target": "Place the Physics Assembler against a block to physicalize it.",
+  "message.spacecraft.spawn_failed": "Could not create the physics body; the block was restored.",
+  "message.spacecraft.too_fast": "The physics block is moving too quickly to disassemble.",
+  "message.spacecraft.disassembly_blocked": "There is no room to disassemble the physics block here."
+}
