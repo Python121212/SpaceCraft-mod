@@ -32,6 +32,16 @@ gh run watch            # 進捗確認
 git pull                # dist/ の jar を取得
 ```
 
+## リリース
+
+タグを push すると GitHub Actions がビルドして GitHub Release を作成し、jar を添付します。
+
+```bash
+git tag -a v1.0.1 -m "SpaceCraft v1.0.1"
+git push origin v1.0.1
+# -> https://github.com/Python121212/SpaceCraft-mod/releases に jar が設置される
+```
+
 ### ローカル
 
 JDK 17 をインストールした上で:

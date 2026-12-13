@@ -34,6 +34,7 @@ jobs:
           if-no-files-found: error
 
       - name: Commit jar to dist/
+        if: github.ref_type == 'branch'
         run: |
           mkdir -p dist
           cp build/libs/*.jar dist/
@@ -46,3 +47,22 @@ jobs:
             git commit -m "ci: build jar [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat > notes.md <<'EOF'
+          Minecraft 1.20.1 (Forge 47.x) 向け最小構成 mod のリリースです。
+
+          ## インストール方法
+          Forge 47.x を導入した Minecraft 1.20.1 の `mods` フォルダに jar を配置してください。
+
+          - Mod ID: `spacecraft`
+          - Minecraft: 1.20.1
+          - Mod Loader: Forge 47.x (Java 17)
+          EOF
+          gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
+            --title "SpaceCraft $GITHUB_REF_NAME (Minecraft 1.20.1 / Forge)" \
+            --notes-file notes.md
