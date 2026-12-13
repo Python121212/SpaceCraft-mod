@@ -14,6 +14,7 @@ settings.gradle
 gradle.properties                     # バージョン等の定義
 src/main/java/.../SpaceCraftMod.java  # mod 本体 (エントリポイント)
 src/main/resources/META-INF/mods.toml # mod 定義
+src/main/resources/pack.mcmeta        # リソースパック情報 (警告防止に必須)
 .github/workflows/build.yml           # GitHub Actions で jar をビルド
 ```
 

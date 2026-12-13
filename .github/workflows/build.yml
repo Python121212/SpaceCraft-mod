@@ -65,4 +65,5 @@ jobs:
           EOF
           gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
             --title "SpaceCraft $GITHUB_REF_NAME (Minecraft 1.20.1 / Forge)" \
-            --notes-file notes.md
+            --notes-file notes.md \
+            --generate-notes
