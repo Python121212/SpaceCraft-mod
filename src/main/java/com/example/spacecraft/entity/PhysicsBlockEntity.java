@@ -103,13 +103,7 @@ public class PhysicsBlockEntity extends Entity {
 
         try {
             RapierNative.load();
-            if (nativeBodyId == 0L) {
-                // The entity origin is at the block's bottom center; Rapier bodies are centered.
-                nativeBodyId = RapierNative.createBody(
-                        (float) getX(), (float) (getY() + 0.5D), (float) getZ(),
-                        buildLocalColliderBoxes(serverLevel), 1.0F);
-            }
-            if (nativeBodyId == 0L) {
+            if (!ensureNativeBody(serverLevel)) {
                 discard();
                 return;
             }
@@ -139,6 +133,16 @@ public class PhysicsBlockEntity extends Entity {
                 nativeErrorLogged = true;
             }
         }
+    }
+
+    private boolean ensureNativeBody(ServerLevel level) {
+        if (nativeBodyId == 0L) {
+            // The entity origin is at the block's bottom center; Rapier bodies are centered.
+            nativeBodyId = RapierNative.createBody(
+                    (float) getX(), (float) (getY() + 0.5D), (float) getZ(),
+                    buildLocalColliderBoxes(level), 1.0F);
+        }
+        return nativeBodyId != 0L;
     }
 
     private float[] buildLocalColliderBoxes(ServerLevel level) {
@@ -200,13 +204,28 @@ public class PhysicsBlockEntity extends Entity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (level().isClientSide || nativeBodyId == 0L || !(source.getEntity() instanceof Player player)) {
+        if (level().isClientSide || !(source.getEntity() instanceof Player player)
+                || !(level() instanceof ServerLevel serverLevel)) {
             return false;
         }
-        Vec3 direction = position().subtract(player.position()).normalize().scale(3.5D);
-        RapierNative.applyImpulse(nativeBodyId,
-                (float) direction.x, (float) Math.max(0.8D, direction.y + 0.8D), (float) direction.z);
-        return true;
+
+        try {
+            RapierNative.load();
+            if (!ensureNativeBody(serverLevel)) {
+                return false;
+            }
+            Vec3 direction = position().subtract(player.position()).normalize().scale(3.5D);
+            RapierNative.applyImpulse(nativeBodyId,
+                    (float) direction.x, (float) Math.max(0.8D, direction.y + 0.8D), (float) direction.z);
+            return true;
+        } catch (RuntimeException | LinkageError exception) {
+            if (!nativeErrorLogged) {
+                LOGGER.log(java.util.logging.Level.SEVERE,
+                        "Rapier failed while applying a hit impulse to a physicalized block.", exception);
+                nativeErrorLogged = true;
+            }
+            return false;
+        }
     }
 
     public void releaseNativeBody() {

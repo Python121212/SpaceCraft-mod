@@ -9,8 +9,9 @@ Minecraft **1.20.1 (Forge 47.x)** 向けのブロック物理化 mod です。
 
 ## 現在の機能
 
-- Physics Assemblerを設置し、向いている隣接ブロックを右クリックで物理化します。
-- 物理ブロックはRapierで重力・回転・衝突をシミュレーションします。プレイヤーが殴るとImpulseを受けます。
+- Physics Assemblerは、設置時にプレイヤーの視線に最も近い6方向へ向きます。壁・床・天井など、どの面にも設置できます。
+- 向いている隣接ブロックを右クリックで物理化します。
+- 物理ブロックはRapierで重力・回転・衝突をシミュレーションし、プレイヤーが殴ると衝撃（Impulse）を受けて動きます。
 - 物理化したブロックは、速度が十分に落ちてからPhysics Assemblerを再度操作すると、現在位置のブロックグリッドへ戻ります。
 - ブロック状態とBlock EntityのNBTを保存し、解除時に復元します。ブロックの衝突形状からRapier Colliderを生成するため、通常ブロック以外の形状にも対応します。
 - 移動中はブロックの通常モデルを描画します。チェストの中身や看板文字など、Block Entity固有の追加描画はまだ行いませんが、NBTは解除時まで保持します。
@@ -20,7 +21,7 @@ Physics Assemblerのアイテムアイコンには提供された画像を使用
 
 ## ビルド
 
-GitHub ActionsはWindows用DLLとAndroid arm64用共有ライブラリを別々にビルドし、それらを含むmod jarを作成します。ブランチへのpushではjarを`dist/`へ配置し、タグではGitHub Releaseを作成します。
+GitHub ActionsはWindows用DLLとAndroid arm64用共有ライブラリを別々にビルドし、それらを含むmod jarを作成します。バージョンタグではjarをGitHub Releaseへ掲載し、workflow dispatchの`release_tag`入力を使うと既存Releaseのjarを更新できます。ブランチビルドではjarを`dist/`にも配置します。
 
 ローカルではJDK 17で通常のJavaソースをビルドできます。
 
