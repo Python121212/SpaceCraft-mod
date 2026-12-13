@@ -3,6 +3,11 @@ name: Build Mod
 on:
   push:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing GitHub Release tag to attach the freshly built jar to"
+        required: false
+        type: string
 
 jobs:
   native-windows:
@@ -141,10 +146,11 @@ jobs:
           path: build/libs/*.jar
           if-no-files-found: error
 
-      - name: Create GitHub Release
-        if: github.ref_type == 'tag'
+      - name: Publish jar to GitHub Release
+        if: github.ref_type == 'tag' || inputs.release_tag != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           cat > notes.md <<'EOF'
           Minecraft 1.20.1 (Forge 47.x) 向け SpaceCraft mod です。
@@ -157,11 +163,11 @@ jobs:
           - Mod Loader: Forge 47.x (Java 17)
           - Physics backends: Windows x86_64 / Android arm64-v8a
           EOF
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" build/libs/*.jar --clobber
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" build/libs/*.jar --clobber
           else
-            gh release create "$GITHUB_REF_NAME" build/libs/*.jar \
-              --title "SpaceCraft $GITHUB_REF_NAME (Minecraft 1.20.1 / Forge)" \
+            gh release create "$RELEASE_TAG" build/libs/*.jar \
+              --title "SpaceCraft $RELEASE_TAG (Minecraft 1.20.1 / Forge)" \
               --notes-file notes.md
           fi
 
