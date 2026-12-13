@@ -119,9 +119,10 @@ pub extern "system" fn Java_com_example_spacecraft_physics_RapierNative_createBo
             .friction(0.75)
             .restitution(0.05)
             .build();
-        world
-            .colliders
-            .insert_with_parent(collider, body_handle, &mut world.bodies);
+        {
+            let RapierWorld { colliders, bodies, .. } = &mut *world;
+            colliders.insert_with_parent(collider, body_handle, bodies);
+        }
     }
 
     let id = world.next_body_id;
@@ -140,20 +141,20 @@ pub extern "system" fn Java_com_example_spacecraft_physics_RapierNative_destroyB
     let id = body_id as i64;
     if let Some(handles) = world.environment_handles.remove(&id) {
         for handle in handles {
-            world
-                .colliders
-                .remove(handle, &mut world.islands, &mut world.bodies, true);
+            let RapierWorld { colliders, islands, bodies, .. } = &mut *world;
+            colliders.remove(handle, islands, bodies, true);
         }
     }
     if let Some(handle) = world.body_handles.remove(&id) {
-        world.bodies.remove(
-            handle,
-            &mut world.islands,
-            &mut world.colliders,
-            &mut world.impulse_joints,
-            &mut world.multibody_joints,
-            true,
-        );
+        let RapierWorld {
+            bodies,
+            islands,
+            colliders,
+            impulse_joints,
+            multibody_joints,
+            ..
+        } = &mut *world;
+        bodies.remove(handle, islands, colliders, impulse_joints, multibody_joints, true);
     }
 }
 
@@ -253,9 +254,8 @@ pub extern "system" fn Java_com_example_spacecraft_physics_RapierNative_setEnvir
     }
     if let Some(old_handles) = world.environment_handles.remove(&id) {
         for handle in old_handles {
-            world
-                .colliders
-                .remove(handle, &mut world.islands, &mut world.bodies, true);
+            let RapierWorld { colliders, islands, bodies, .. } = &mut *world;
+            colliders.remove(handle, islands, bodies, true);
         }
     }
 
