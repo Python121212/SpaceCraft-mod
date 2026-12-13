@@ -1,1 +1,41 @@
 # SpaceCraft-mod
+
+Minecraft **1.20.1 (Forge 47.x)** 用の最小構成 mod テンプレートです。
+
+- Mod ID: `spacecraft`
+- Java: 17 / Gradle Wrapper: 8.1.1 / ForgeGradle: 6.x
+- パッケージ: `com.example.spacecraft`
+
+## 構成
+
+```
+build.gradle                          # ForgeGradle 6 (最小構成)
+settings.gradle
+gradle.properties                     # バージョン等の定義
+src/main/java/.../SpaceCraftMod.java  # mod 本体 (エントリポイント)
+src/main/resources/META-INF/mods.toml # mod 定義
+.github/workflows/build.yml           # GitHub Actions で jar をビルド
+```
+
+## ビルド
+
+### GitHub Actions（推奨）
+
+`main` / 任意のブランチに push するだけで `Build Mod` ワークフローが実行され、
+`build/libs/spacecraft-1.0.0.jar` が Artifact (`spacecraft-mod-1.20.1`) としてアップロードされます。
+
+```bash
+gh run watch            # 進捗確認
+gh run download         # jar を取得
+```
+
+### ローカル
+
+JDK 17 をインストールした上で:
+
+```bash
+./gradlew build
+# -> build/libs/spacecraft-1.0.0.jar
+```
+
+作成した jar は `.minecraft/mods/` に Minecraft 1.20.1 + Forge 47.x で入れて動作します。
