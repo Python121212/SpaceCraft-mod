@@ -65,7 +65,17 @@ jobs:
         run: cargo install cargo-ndk
 
       - name: Build JNI library
-        run: cargo ndk -t arm64-v8a --platform 24 -o native-dist/natives/android-arm64 build --manifest-path native/Cargo.toml --release
+        shell: bash
+        run: |
+          set +e
+          cargo ndk -t arm64-v8a --platform 24 -o native-dist/natives/android-arm64 build --manifest-path native/Cargo.toml --release 2>&1 | tee cargo-android.log
+          build_status=${PIPESTATUS[0]}
+          if [ "$build_status" -ne 0 ]; then
+            grep -E 'error(\[|:)|failed|cannot|undefined reference|not found' cargo-android.log | head -20 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit "$build_status"
 
       - name: Flatten Android ABI output
         run: |
