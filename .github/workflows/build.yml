@@ -122,7 +122,17 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build
-        run: ./gradlew build
+        shell: bash
+        run: |
+          set +e
+          ./gradlew build 2>&1 | tee gradle-build.log
+          build_status=${PIPESTATUS[0]}
+          if [ "$build_status" -ne 0 ]; then
+            grep -E '(^e: |error:|error: |FAILURE:|Execution failed|Could not resolve|Could not find|cannot find symbol|What went wrong:|\* What went wrong:|Caused by:)' gradle-build.log | tail -30 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit "$build_status"
 
       - name: Upload mod jar
         uses: actions/upload-artifact@v7
