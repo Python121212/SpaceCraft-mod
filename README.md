@@ -22,11 +22,14 @@ src/main/resources/META-INF/mods.toml # mod 定義
 ### GitHub Actions（推奨）
 
 `main` / 任意のブランチに push するだけで `Build Mod` ワークフローが実行され、
-`build/libs/spacecraft-1.0.0.jar` が Artifact (`spacecraft-mod-1.20.1`) としてアップロードされます。
+ビルドされた jar が以下に配置されます。
+
+- リポジトリの `dist/` フォルダ（CI がコミット）
+- Actions の Artifact (`spacecraft-mod-1.20.1`)
 
 ```bash
 gh run watch            # 進捗確認
-gh run download         # jar を取得
+git pull                # dist/ の jar を取得
 ```
 
 ### ローカル
