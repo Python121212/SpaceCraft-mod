@@ -40,7 +40,7 @@ public class PhysicsAssemblerBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getClickedFace().getOpposite());
+        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
     }
 
     @Override
