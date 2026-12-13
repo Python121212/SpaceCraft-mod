@@ -1,0 +1,10 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "spacecraft:block/physics_assembler" } },
+    { "when": { "facing": "east" }, "apply": { "model": "spacecraft:block/physics_assembler", "y": 90, "uvlock": true } },
+    { "when": { "facing": "south" }, "apply": { "model": "spacecraft:block/physics_assembler", "y": 180, "uvlock": true } },
+    { "when": { "facing": "west" }, "apply": { "model": "spacecraft:block/physics_assembler", "y": 270, "uvlock": true } },
+    { "when": { "facing": "up" }, "apply": { "model": "spacecraft:block/physics_assembler", "x": 270, "uvlock": true } },
+    { "when": { "facing": "down" }, "apply": { "model": "spacecraft:block/physics_assembler", "x": 90, "uvlock": true } }
+  ]
+}

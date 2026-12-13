@@ -1,0 +1,9 @@
+{
+  "block.spacecraft.physics_assembler": "物理アセンブラー",
+  "entity.spacecraft.physics_block": "物理ブロック",
+  "message.spacecraft.native_unavailable": "対応するRapierネイティブライブラリが必要です（Windows x64またはAndroid arm64）。",
+  "message.spacecraft.no_target": "物理化するブロックに接するように物理アセンブラーを設置してください。",
+  "message.spacecraft.spawn_failed": "物理オブジェクトを作成できなかったため、ブロックを元に戻しました。",
+  "message.spacecraft.too_fast": "物理ブロックが速く動いているため、解除できません。",
+  "message.spacecraft.disassembly_blocked": "物理ブロックを戻す場所が空いていません。"
+}
